@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # CI/CD Lab
 
 Практика по отладке CI/CD через ИИ на базе реалистичного GitHub Actions workflow.
@@ -71,7 +70,27 @@
 3. Сравните свое решение с эталонным (после разбора с преподавателем): какие отличия и чему они вас научили?
 
 Ошибки в этом задании ожидаемы и нормальны. Цель практики - научиться диагностировать и исправлять их по шагам, а не получить идеальный результат с первой попытки.
-=======
-# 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
-cb
->>>>>>> e0280ae9c0ba5e5c426097fad4032e0d2277949f
+
+---
+
+## Отладка CI/CD Pipeline
+
+### Ошибка 1: Нераспознанный lock-файл
+- **Ошибка в логе:** `Some specified paths were not resolved, unable to cache dependencies.`
+- **Первопричина:** Опечатка в имени файла — `package-locks.json` вместо `package-lock.json`
+- **Строка в workflow:** `cache-dependency-path: package-locks.json` → `cache-dependency-path: package-lock.json`
+
+### Ошибка 2: Неправильная команда линтинга
+- **Ошибка в логе:** `npm ERR! Missing script: "lint:ci"`
+- **Первопричина:** В `package.json` нет команды `lint:ci`, есть только `lint`
+- **Строка в workflow:** `run: npm run lint:ci` → `run: npm run lint`
+
+### Ошибка 3: Неправильный путь к собранному файлу
+- **Ошибка в логе:** `node:internal/modules/cjs/loader:1143 ... Module not found: dist/main.js`
+- **Первопричина:** Скрипт сборки создаёт `dist/index.js`, а не `dist/main.js`
+- **Строка в workflow:** `run: node dist/main.js` → `run: node dist/index.js`
+
+### Ошибка 4: Неправильное имя пути артефакта в деплое
+- **Ошибка в логе:** `No artifact found for web-dist`
+- **Первопричина:** В шаге deploy передан неправильный путь к скачанному артефакту
+- **Строка в workflow:** `bash scripts/deploy.sh artifacts deploy/staging` → `bash scripts/deploy.sh artifact deploy/staging`

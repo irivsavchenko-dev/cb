@@ -2,7 +2,7 @@ name: CI Lab Pipeline
 
 on:
   push:
-    branches: [main]
+    branches: [main, fix-ci-cd]
   pull_request:
 
 permissions:
